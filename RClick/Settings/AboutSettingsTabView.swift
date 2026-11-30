@@ -52,12 +52,14 @@ struct AboutSettingsTabView: View {
                 Label(AppLocalization.localized("Check for Updates"), systemImage: "arrow.triangle.2.circlepath")
             }
 
-            LabeledContent {
-                Button(AppLocalization.localized("Download Manually")) {
-                    aboutProject.openDownloadPage()
+            if let manualDownloadURL = updateController.manualDownloadURL {
+                LabeledContent {
+                    Button(AppLocalization.localized("Download Manually")) {
+                        openURL(manualDownloadURL)
+                    }
+                } label: {
+                    Label(AppLocalization.localized("Download Manually"), systemImage: "arrow.down.circle")
                 }
-            } label: {
-                Label(AppLocalization.localized("Download Manually"), systemImage: "arrow.down.circle")
             }
         } footer: {
             Text(appLocalized: "RClick is a right-click menu extension that allows you to add applications for opening folders and includes some common actions.")

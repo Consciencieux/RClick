@@ -1,4 +1,5 @@
 import Combine
+import Foundation
 import OSLog
 import Sparkle
 
@@ -8,6 +9,8 @@ final class UpdateController: ObservableObject {
     var actionTitle: String {
         String(localized: "Check for Updates")
     }
+
+    let manualDownloadURL = URL(string: "https://github.com/wflixu/RClick/releases")
 
     @Published private(set) var canCheckForUpdates = false
 

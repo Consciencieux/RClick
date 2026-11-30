@@ -8,12 +8,11 @@ final class UpdateController: ObservableObject {
         String(localized: "Open App Store")
     }
 
-    @Published private(set) var canCheckForUpdates = true
+    let canCheckForUpdates = true
+    let manualDownloadURL: URL? = nil
 
     private let storeURL = URL(string: "macappstore://apps.apple.com/app/id6496849273")!
     private let webURL = URL(string: "https://apps.apple.com/us/app/rclick/id6496849273?mt=12")!
-
-    init() {}
 
     func start() {}
 

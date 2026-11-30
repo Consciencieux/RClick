@@ -1,7 +1,7 @@
 import AppKit
 import Combine
 
-/// 关于页的项目资料：星数、仓库、反馈和手工下载。不负责检查或安装更新。
+/// 关于页的 GitHub 星数、仓库和反馈入口。
 @MainActor
 final class AboutProjectModel: ObservableObject {
     @Published private(set) var starCount: Int?
@@ -41,10 +41,6 @@ final class AboutProjectModel: ObservableObject {
 
     func openIssuesPage() {
         NSWorkspace.shared.open(repositoryURL.appending(path: "issues"))
-    }
-
-    func openDownloadPage() {
-        NSWorkspace.shared.open(URL(string: "https://github.com/wflixu/RClick/releases")!)
     }
 
     private func fetchStarCount() async throws -> Int {
