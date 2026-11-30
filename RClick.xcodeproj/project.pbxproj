@@ -11,6 +11,9 @@
 		5C969FB92F8A494600D022F8 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 5C969FB22F8A494600D022F8 /* LICENSE */; };
 		5C969FBC2F8A494600D022F8 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 5C969FB22F8A494600D022F8 /* LICENSE */; };
 		5C969FBF2F8A494600D022F8 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 5C969FB22F8A494600D022F8 /* LICENSE */; };
+		E7A100032F83D65900FE687C /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = E7A100022F83D65900FE687C /* Sparkle */; };
+		E7A100072F83D65900FE687C /* FinderSyncExt.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5C8A29182F83D74A00FE687C /* FinderSyncExt.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E7A100142F83D65900FE687C /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 5C969FB22F8A494600D022F8 /* LICENSE */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -22,6 +25,13 @@
 			remoteInfo = RClick;
 		};
 		5C8A291D2F83D74A00FE687C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C8A28D22F83D65900FE687C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C8A29172F83D74A00FE687C;
+			remoteInfo = FinderSyncExt;
+		};
+		E7A100092F83D65900FE687C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5C8A28D22F83D65900FE687C /* Project object */;
 			proxyType = 1;
@@ -42,6 +52,17 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7A100082F83D65900FE687C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E7A100072F83D65900FE687C /* FinderSyncExt.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +73,9 @@
 		5C969FB22F8A494600D022F8 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		5C969FB32F8A494600D022F8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		5C969FC82F8A496000D022F8 /* git-branch-strategy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "git-branch-strategy.md"; sourceTree = "<group>"; };
+		E7A100062F83D65900FE687C /* RClick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RClick.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7A100152F83D65900FE687C /* AppStore-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "AppStore-Info.plist"; sourceTree = "<group>"; };
+		E7A100162F83D65900FE687C /* AppStore.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AppStore.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -80,8 +104,21 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				RClick.entitlements,
+				RClickDebug.entitlements,
+				Updates/AppStoreUpdateController.swift,
 			);
 			target = 5C8A28D92F83D65900FE687C /* RClick */;
+		};
+		E7A100122F83D65900FE687C /* Exceptions for "RClick" folder in "RClickAppStore" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				RClick.entitlements,
+				RClickDebug.entitlements,
+				Updates/SparkleUpdateController.swift,
+			);
+			target = E7A1000B2F83D65900FE687C /* RClickAppStore */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -92,6 +129,7 @@
 				5C96A3872F8A9E2B00D022F8 /* Exceptions for "RClick" folder in "RClickTests" target */,
 				5C96A3892F8A9E2B00D022F8 /* Exceptions for "RClick" folder in "FinderSyncExt" target */,
 				5C96A3902F8A9E2B00D022F8 /* Exceptions for "RClick" folder in "RClick" target */,
+				E7A100122F83D65900FE687C /* Exceptions for "RClick" folder in "RClickAppStore" target */,
 			);
 			path = RClick;
 			sourceTree = "<group>";
@@ -118,6 +156,14 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		5C8A28D72F83D65900FE687C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7A100032F83D65900FE687C /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E7A1000D2F83D65900FE687C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -148,6 +194,7 @@
 				5C8A28EC2F83D65B00FE687C /* RClickTests */,
 				5C8A29192F83D74A00FE687C /* FinderSyncExt */,
 				5C8A29302F83D85000FE687C /* Shared */,
+				E7A100172F83D65900FE687C /* Configuration */,
 				5C8A28DB2F83D65900FE687C /* Products */,
 				5C969FB12F8A494600D022F8 /* CLAUDE.md */,
 				5C969FB22F8A494600D022F8 /* LICENSE */,
@@ -160,6 +207,7 @@
 			isa = PBXGroup;
 			children = (
 				5C8A28DA2F83D65900FE687C /* RClick.app */,
+				E7A100062F83D65900FE687C /* RClick.app */,
 				5C8A28E92F83D65B00FE687C /* RClickTests.xctest */,
 				5C8A29182F83D74A00FE687C /* FinderSyncExt.appex */,
 			);
@@ -172,6 +220,15 @@
 				5C969FC82F8A496000D022F8 /* git-branch-strategy.md */,
 			);
 			path = contracts;
+			sourceTree = "<group>";
+		};
+		E7A100172F83D65900FE687C /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				E7A100152F83D65900FE687C /* AppStore-Info.plist */,
+				E7A100162F83D65900FE687C /* AppStore.entitlements */,
+			);
+			path = Configuration;
 			sourceTree = "<group>";
 		};
 		5C969FCE2F8A496000D022F8 /* specs */ = {
@@ -204,8 +261,34 @@
 				5C8A29302F83D85000FE687C /* Shared */,
 			);
 			name = RClick;
+			packageProductDependencies = (
+				E7A100022F83D65900FE687C /* Sparkle */,
+			);
 			productName = RClick;
 			productReference = 5C8A28DA2F83D65900FE687C /* RClick.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E7A1000B2F83D65900FE687C /* RClickAppStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7A100112F83D65900FE687C /* Build configuration list for PBXNativeTarget "RClickAppStore" */;
+			buildPhases = (
+				E7A1000C2F83D65900FE687C /* Sources */,
+				E7A1000D2F83D65900FE687C /* Frameworks */,
+				E7A1000E2F83D65900FE687C /* Resources */,
+				E7A100082F83D65900FE687C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E7A1000A2F83D65900FE687C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5C8A28DC2F83D65900FE687C /* RClick */,
+				5C8A29302F83D85000FE687C /* Shared */,
+			);
+			name = RClickAppStore;
+			productName = RClick;
+			productReference = E7A100062F83D65900FE687C /* RClick.app */;
 			productType = "com.apple.product-type.application";
 		};
 		5C8A28E82F83D65B00FE687C /* RClickTests */ = {
@@ -270,6 +353,9 @@
 					5C8A29172F83D74A00FE687C = {
 						CreatedOnToolsVersion = 26.4;
 					};
+					E7A1000B2F83D65900FE687C = {
+						CreatedOnToolsVersion = 26.4;
+					};
 				};
 			};
 			buildConfigurationList = 5C8A28D52F83D65900FE687C /* Build configuration list for PBXProject "RClick" */;
@@ -285,12 +371,16 @@
 			);
 			mainGroup = 5C8A28D12F83D65900FE687C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E7A100012F83D65900FE687C /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5C8A28DB2F83D65900FE687C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				5C8A28D92F83D65900FE687C /* RClick */,
+				E7A1000B2F83D65900FE687C /* RClickAppStore */,
 				5C8A28E82F83D65B00FE687C /* RClickTests */,
 				5C8A29172F83D74A00FE687C /* FinderSyncExt */,
 			);
@@ -322,6 +412,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7A1000E2F83D65900FE687C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7A100142F83D65900FE687C /* LICENSE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -346,6 +444,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7A1000C2F83D65900FE687C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -358,6 +463,11 @@
 			isa = PBXTargetDependency;
 			target = 5C8A29172F83D74A00FE687C /* FinderSyncExt */;
 			targetProxy = 5C8A291D2F83D74A00FE687C /* PBXContainerItemProxy */;
+		};
+		E7A1000A2F83D65900FE687C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C8A29172F83D74A00FE687C /* FinderSyncExt */;
+			targetProxy = E7A100092F83D65900FE687C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -680,6 +790,86 @@
 			};
 			name = Release;
 		};
+		E7A1000F2F83D65900FE687C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/AppStore.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 20261114001;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 4L3563XCBN;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/AppStore-Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RClick;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.wflixu.RClick;
+				PRODUCT_MODULE_NAME = RClick;
+				PRODUCT_NAME = RClick;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E7A100102F83D65900FE687C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/AppStore.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 20261114001;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 4L3563XCBN;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/AppStore-Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RClick;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.wflixu.RClick;
+				PRODUCT_MODULE_NAME = RClick;
+				PRODUCT_NAME = RClick;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -719,7 +909,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		E7A100112F83D65900FE687C /* Build configuration list for PBXNativeTarget "RClickAppStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7A1000F2F83D65900FE687C /* Debug */,
+				E7A100102F83D65900FE687C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E7A100012F83D65900FE687C /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E7A100022F83D65900FE687C /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E7A100012F83D65900FE687C /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 5C8A28D22F83D65900FE687C /* Project object */;
 }

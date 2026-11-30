@@ -33,6 +33,7 @@ jobs:
             -scheme RClick \
             -configuration Debug \
             -destination "generic/platform=macOS" \
+            -derivedDataPath build/github \
             ARCHS=arm64 \
             MACOSX_DEPLOYMENT_TARGET=15.6 \
             CODE_SIGNING_ALLOWED=NO \
@@ -55,3 +56,47 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             2>&1 | tee test-output.log
+
+      - name: Build App Store and check channel products
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project RClick.xcodeproj \
+            -scheme RClickAppStore \
+            -configuration Debug \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath build/appstore \
+            ARCHS=arm64 \
+            MACOSX_DEPLOYMENT_TARGET=15.6 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+          GITHUB_APP="build/github/Build/Products/Debug/RClick.app"
+          STORE_APP="build/appstore/Build/Products/Debug/RClick.app"
+          test -d "$GITHUB_APP/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc"
+          test -d "$GITHUB_APP/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc"
+          test -x "$GITHUB_APP/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate"
+          test -d "$GITHUB_APP/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app"
+          otool -L "$GITHUB_APP/Contents/MacOS/RClick.debug.dylib" | grep -F "Sparkle.framework"
+          /usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$GITHUB_APP/Contents/Info.plist" | grep -F "appcast.xml"
+          grep -F "cn.wflixu.RClick-spks" RClick/RClick.entitlements
+          grep -F "cn.wflixu.RClick-spki" RClick/RClickDebug.entitlements
+
+          if find "$STORE_APP" -iname '*sparkle*' -o -name '*.xpc' | grep -q .; then
+            echo "App Store bundle contains Sparkle or an XPC service"
+            find "$STORE_APP" -iname '*sparkle*' -o -name '*.xpc'
+            exit 1
+          fi
+          if otool -L "$STORE_APP/Contents/MacOS/RClick.debug.dylib" | grep -i sparkle; then
+            echo "App Store executable links Sparkle"
+            exit 1
+          fi
+          if /usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$STORE_APP/Contents/Info.plist" >/dev/null 2>&1; then
+            echo "App Store Info.plist contains SUFeedURL"
+            exit 1
+          fi
+          if grep -F "spks" Configuration/AppStore.entitlements || grep -F "spki" Configuration/AppStore.entitlements; then
+            echo "App Store entitlements contain Sparkle Mach lookup names"
+            exit 1
+          fi

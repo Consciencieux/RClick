@@ -116,7 +116,7 @@ When working with files outside the sandbox container (required for the App Stor
 
 ### RClick Constitution Requirements
 - **MUST use Swift 6.2 syntax** - no older Swift patterns
-- **MUST use SwiftUI for all UI** - no AppKit UI components
+- **MUST use SwiftUI for RClick's own UI** - no AppKit UI components. The GitHub update flow uses Sparkle's standard update interface.
 - **AppKit usage limited to system integration only** (e.g., NSWorkspace, NSPasteboard, file operations)
 - **Target macOS 15 Sequoia and above only**
 
@@ -160,7 +160,8 @@ RClick/
 │   ├── Runtime/                  # In-process service layer (MenuService/ActionService/PermissionService/ConfigService/RCRuntime)
 │   ├── Model/                    # SwiftData entities
 │   ├── Settings/                 # Settings views (UI)
-│   ├── Shared/                   # Utilities (BookmarkManager, LaunchAtLogin, Updater, …)
+│   ├── Shared/                   # Utilities (BookmarkManager, LaunchAtLogin, SingleInstanceGuard, …)
+│   ├── Updates/                  # GitHub Sparkle controller or App Store controller, one per target
 │   ├── Assets.xcassets/          # Images, templates, icons
 │   └── Resources/                # Localization files
 ├── FinderSyncExt/                # Finder extension target (thin: render + forward)
